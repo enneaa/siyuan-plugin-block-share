@@ -1,0 +1,141 @@
+/**
+ * 块分享（Block Share）样式
+ *
+ * 原则：界面全部使用思源原生组件类 —— b3-dialog__content / b3-button / b3-chip /
+ * b3-text-field / b3-switch / ft__smaller，主题切换、深浅色、字号缩放自动跟随。
+ * 这里只补原生没有的布局细节，颜色一律取 --b3-* 变量，不自定义配色。
+ */
+
+/* 常驻 webview 的宿主：必须留在布局流里且可渲染，
+   用 1×1 + opacity:0 隐藏；display:none 会让 webview 被挂起，executeJavaScript 失效。 */
+.bs-shell-host {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+/* ---------------------------------- 分享面板 ---------------------------------- */
+
+.bs-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bs-targets {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* 平台开关：原生 b3-switch 左侧配文字，和设置面板的排布一致 */
+.bs-platform {
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.bs-badge {
+    margin-left: 4px;
+    font-size: 10px;
+    line-height: 14px;
+    opacity: .7;
+    color: var(--b3-theme-on-surface);
+}
+
+.bs-text {
+    height: 240px;
+    max-height: 46vh;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.bs-meta {
+    align-items: center;
+    gap: 8px;
+}
+
+.bs-degraded {
+    color: var(--b3-theme-on-surface);
+    opacity: .75;
+}
+
+.bs-counter--over {
+    color: var(--b3-theme-error);
+}
+
+.bs-images {
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.bs-image {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--b3-border-radius);
+    border: 1px solid var(--b3-border-color);
+    overflow: hidden;
+    background-color: var(--b3-theme-surface-lighter);
+}
+
+.bs-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.bs-image-remove {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 18px;
+    height: 18px;
+    line-height: 16px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--b3-theme-on-background);
+    background-color: var(--b3-theme-surface);
+    border-bottom-left-radius: var(--b3-border-radius);
+    opacity: .85;
+}
+
+.bs-image-remove:hover {
+    color: var(--b3-theme-error);
+    opacity: 1;
+}
+
+/* ---------------------------------- 登录窗 ---------------------------------- */
+
+.bs-login-content {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+/* 给 webview 一个确定高度：父容器高度不确定时 flex:1 会塌成 0，页面直接看不见 */
+.bs-login-host {
+    height: 560px;
+}
+
+.bs-login-host webview {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.bs-login-hint {
+    padding: 6px 12px;
+    border-top: 1px solid var(--b3-border-color);
+}

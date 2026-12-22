@@ -1,0 +1,41 @@
+{
+  "name": "siyuan-plugin-block-share",
+  "author": "enneaa",
+  "url": "https://github.com/enneaa/siyuan-plugin-block-share",
+  "version": "0.3.0",
+  "minAppVersion": "3.8.0",
+  "backends": [
+    "all"
+  ],
+  "frontends": [
+    "desktop",
+    "desktop-window",
+    "mobile",
+    "browser-desktop",
+    "browser-mobile"
+  ],
+  "disabledInPublish": true,
+  "displayName": {
+    "default": "Block Publish",
+    "zh-CN": "块发布"
+  },
+  "description": {
+    "default": "Publish a block (with its children, or a whole document) as a post to Weibo and Jike from the block menu, with text formatting, images, mobile support and browser/Docker support.",
+    "zh-CN": "块发布：在块标菜单里把块（含子块，支持文档块）作为短动态发布到微博、即刻，支持文本排版转换、图片上传、移动端与浏览器（Docker 部署）端发布。"
+  },
+  "keywords": [
+    "publish",
+    "post",
+    "share",
+    "weibo",
+    "jike",
+    "发布",
+    "微博",
+    "即刻",
+    "块",
+    "动态"
+  ],
+  "readme": {
+    "default": "README.md"
+  }
+}
